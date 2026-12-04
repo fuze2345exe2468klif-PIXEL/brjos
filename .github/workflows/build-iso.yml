@@ -1,0 +1,75 @@
+name: Build BRJ OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages.x86_64"
+      - "overlay/**"
+      - ".github/workflows/build-iso.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build-iso:
+    name: Build Arch Linux ISO
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ISO inside privileged Arch Linux container
+        run: |
+          mkdir -p "$PWD/out"
+          docker run --rm --privileged \
+            -v "$PWD:/src" -w /src \
+            archlinux:latest bash -euxo pipefail -c '
+              pacman -Syu --noconfirm
+              pacman -S --noconfirm --needed archiso
+
+              PROFILE=/tmp/brj-profile
+              cp -a /usr/share/archiso/configs/releng "$PROFILE"
+              cp /src/packages.x86_64 "$PROFILE/packages.x86_64"
+
+              # Enable multilib for Wine dependencies.
+              sed -i "/^#\\[multilib\\]/,/^#Include = \\/etc\\/pacman.d\\/mirrorlist/s/^#//" "$PROFILE/pacman.conf"
+
+              # Apply BRJ OS live-session overlay.
+              cp -a /src/overlay/. "$PROFILE/airootfs/"
+
+              # Fix permissions and create the SDDM display-manager link.
+              chmod 0440 "$PROFILE/airootfs/etc/sudoers.d/brj-live"
+              mkdir -p "$PROFILE/airootfs/etc/systemd/system"
+              ln -sf /usr/lib/systemd/system/sddm.service "$PROFILE/airootfs/etc/systemd/system/display-manager.service"
+
+              # Brand the ISO.
+              sed -i \
+                -e "s/^iso_name=.*/iso_name=brjos/" \
+                -e "s/^iso_label=.*/iso_label=BRJ_OS_1_0/" \
+                -e "s/^iso_publisher=.*/iso_publisher=BRJ_OS_Project/" \
+                -e "s/^iso_application=.*/iso_application=BRJ_OS_1.0_Alpha/" \
+                -e "s/^iso_version=.*/iso_version=1.0-alpha/" \
+                "$PROFILE/profiledef.sh"
+
+              mkdir -p /src/out
+              mkarchiso -v -w /tmp/brj-work -o /src/out "$PROFILE"
+            '
+
+      - name: List generated ISO
+        run: |
+          ls -lh out/*.iso
+          sha256sum out/*.iso | tee out/SHA256SUMS
+
+      - name: Upload BRJ OS ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: BRJ-OS-1.0-ISO
+          path: |
+            out/*.iso
+            out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
