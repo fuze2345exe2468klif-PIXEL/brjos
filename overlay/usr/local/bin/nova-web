@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# NOVA Web : navigateur par défaut de NOVA OS.
+exec /usr/bin/firefox "$@"
