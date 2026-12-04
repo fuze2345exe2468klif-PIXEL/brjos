@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+kdialog --title "Bienvenue dans NOVA OS" --msgbox "NOVA OS 1.0 Alpha\n\nUn système Linux personnalisé basé sur Arch Linux et KDE Plasma.\n\nApplications : Firefox, LibreOffice, VLC et les outils KDE.\n\nCompatibilité Windows : Wine peut exécuter certains logiciels .exe, mais pas tous.\n\nCette version Live est expérimentale. Sauvegardez vos fichiers avant toute installation."
