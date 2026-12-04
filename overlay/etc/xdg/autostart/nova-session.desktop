@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=NOVA OS Session Setup
+Comment=Applique le thème et le fond d'écran NOVA OS
+Exec=/usr/local/bin/nova-session-setup
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=1
