@@ -33,7 +33,9 @@ jobs:
 
               PROFILE=/tmp/brj-profile
               cp -a /usr/share/archiso/configs/releng "$PROFILE"
-              cp /src/packages.x86_64 "$PROFILE/packages.x86_64"
+              # Keep the official releng packages required for a bootable installer/live ISO.
+              cat /src/packages.x86_64 >> "$PROFILE/packages.x86_64"
+              sort -u "$PROFILE/packages.x86_64" -o "$PROFILE/packages.x86_64"
 
               # Enable multilib for Wine dependencies.
               sed -i "/^#\\[multilib\\]/,/^#Include = \\/etc\\/pacman.d\\/mirrorlist/s/^#//" "$PROFILE/pacman.conf"
