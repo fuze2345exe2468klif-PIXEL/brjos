@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# BRJ Web Alpha : lance Chromium avec les arguments reçus.
-exec /usr/bin/chromium "$@"
