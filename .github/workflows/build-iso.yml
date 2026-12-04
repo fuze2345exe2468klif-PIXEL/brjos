@@ -1,14 +1,22 @@
-name: Build BRJ OS ISO
+name: Build NOVA OS ISO
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages.x86_64"
+      - "overlay/**"
+      - ".github/workflows/build-iso.yml"
+      - "README.md"
 
 permissions:
   contents: read
 
 jobs:
   build-iso:
-    name: Build Arch Linux ISO
+    name: Build NOVA OS ISO
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,7 +31,7 @@ jobs:
               pacman -Syu --noconfirm
               pacman -S --noconfirm --needed archiso
 
-              PROFILE=/tmp/brj-profile
+              PROFILE=/tmp/nova-profile
               cp -a /usr/share/archiso/configs/releng "$PROFILE"
               # Keep the official releng packages required for a bootable installer/live ISO.
               cat /src/packages.x86_64 >> "$PROFILE/packages.x86_64"
@@ -32,26 +40,26 @@ jobs:
               # Enable multilib for Wine dependencies.
               sed -i "/^#\\[multilib\\]/,/^#Include = \\/etc\\/pacman.d\\/mirrorlist/s/^#//" "$PROFILE/pacman.conf"
 
-              # Apply BRJ OS live-session overlay.
+              # Apply NOVA OS live-session overlay.
               cp -a /src/overlay/. "$PROFILE/airootfs/"
 
               # Fix permissions and create the SDDM display-manager link.
-              chmod 0440 "$PROFILE/airootfs/etc/sudoers.d/brj-live"
+              chmod 0440 "$PROFILE/airootfs/etc/sudoers.d/nova-live"
               mkdir -p "$PROFILE/airootfs/etc/systemd/system"
               ln -sf /usr/lib/systemd/system/sddm.service "$PROFILE/airootfs/etc/systemd/system/display-manager.service"
               ln -sf /usr/lib/systemd/system/graphical.target "$PROFILE/airootfs/etc/systemd/system/default.target"
 
               # Brand the ISO.
               sed -i \
-                -e "s/^iso_name=.*/iso_name=brjos/" \
-                -e "s/^iso_label=.*/iso_label=BRJ_OS_1_0/" \
-                -e "s/^iso_publisher=.*/iso_publisher=BRJ_OS_Project/" \
-                -e "s/^iso_application=.*/iso_application=BRJ_OS_1.0_Alpha/" \
+                -e "s/^iso_name=.*/iso_name=novaos/" \
+                -e "s/^iso_label=.*/iso_label=NOVA_OS_1_0/" \
+                -e "s/^iso_publisher=.*/iso_publisher=NOVA_OS_Project/" \
+                -e "s/^iso_application=.*/iso_application=NOVA_OS_1.0_Alpha/" \
                 -e "s/^iso_version=.*/iso_version=1.0-alpha/" \
                 "$PROFILE/profiledef.sh"
 
               mkdir -p /src/out
-              mkarchiso -v -w /tmp/brj-work -o /src/out "$PROFILE"
+              mkarchiso -v -w /tmp/nova-work -o /src/out "$PROFILE"
             '
 
       - name: List generated ISO
@@ -59,10 +67,10 @@ jobs:
           ls -lh out/*.iso
           sha256sum out/*.iso | tee out/SHA256SUMS
 
-      - name: Upload BRJ OS ISO
+      - name: Upload NOVA OS ISO
         uses: actions/upload-artifact@v4
         with:
-          name: BRJ-OS-1.0-ISO
+          name: NOVA-OS-1.0-ISO
           path: |
             out/*.iso
             out/SHA256SUMS
