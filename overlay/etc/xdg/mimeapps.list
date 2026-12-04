@@ -1,0 +1,5 @@
+[Default Applications]
+x-scheme-handler/http=brj-web.desktop
+x-scheme-handler/https=brj-web.desktop
+text/html=brj-web.desktop
+application/xhtml+xml=brj-web.desktop
