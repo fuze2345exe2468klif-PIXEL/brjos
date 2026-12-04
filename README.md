@@ -1,28 +1,40 @@
-# BRJ OS 1.0 Alpha
+# NOVA OS 1.0 Alpha
 
-BRJ OS est une distribution Linux personnalisée basée sur Arch Linux, avec KDE Plasma, une présentation inspirée de Windows 11, le lanceur BRJ Web (Chromium) et Wine pour la compatibilité avec certaines applications Windows.
+**NOVA OS** est une distribution Linux personnalisée basée sur Arch Linux et KDE Plasma. Elle propose une interface sombre, un fond d'écran original, Firefox sous le nom **NOVA Web**, des applications de bureau et Wine pour essayer certains logiciels Windows.
 
-## Construire l'ISO sur GitHub
+## Télécharger l'ISO
 
-1. Ouvre l'onglet **Actions** du dépôt.
-2. Sélectionne **Build BRJ OS ISO**.
-3. Clique sur **Run workflow**, puis confirme.
-4. Attends la fin du travail.
-5. Ouvre l'exécution terminée et télécharge l'artefact **BRJ-OS-1.0-ISO**.
+1. Ouvre l'onglet [Actions](../../actions).
+2. Choisis la dernière exécution **Build NOVA OS ISO** terminée avec succès.
+3. Dans **Artifacts**, télécharge **NOVA-OS-1.0-ISO**.
+4. Décompresse l'archive ZIP pour obtenir le fichier ISO et son empreinte SHA256.
 
-Une compilation se lance également à chaque push sur la branche main qui modifie les fichiers du projet.
+L'artefact de compilation est conservé temporairement par GitHub Actions. Chaque modification du projet sur la branche `main` déclenche une nouvelle compilation.
 
-## Session Live
+## Démarrer la version Live
 
-L'image démarre avec une session KDE Plasma et un utilisateur live nommé `brj`, configuré pour la connexion automatique. Cette image est destinée aux tests. Ne l'utilise pas comme système de production sans ajouter un véritable installateur, revoir les paramètres de sécurité et tester le matériel.
+- Démarre le PC depuis une clé USB créée avec l'ISO.
+- Le compte de démonstration est `nova` (connexion automatique).
+- Le bureau utilise KDE Plasma.
+- Le raccourci **Bienvenue dans NOVA OS** explique les fonctions de cette version.
 
-## Contenu
+## Applications incluses
 
-- Arch Linux x86_64 et profil archiso releng
-- KDE Plasma et SDDM
-- Chromium lancé par le raccourci BRJ Web
-- Associations HTTP/HTTPS par défaut vers BRJ Web
-- Wine et Winetricks (compatibilité variable selon les logiciels)
-- Construction ISO automatisée par GitHub Actions
+- Firefox / NOVA Web
+- LibreOffice
+- VLC
+- Dolphin, Kate, Okular, Gwenview et les outils KDE
+- Discover et Flatpak
+- Wine, Winetricks et DOSBox pour la compatibilité avec certains programmes anciens ou Windows
 
-**État : Alpha.** BRJ Web est actuellement une marque et un lanceur Chromium, pas encore un navigateur indépendant. Le bureau utilise KDE Plasma avec les paramètres de base ; le thème Windows 11 et les applications BRJ dédiées seront développés ensuite. Wine ne garantit pas le fonctionnement de tous les fichiers .exe.
+## Construire soi-même
+
+La compilation est automatisée avec GitHub Actions. Tu peux aussi lancer manuellement le workflow depuis l'onglet Actions avec **Run workflow**.
+
+## Limites importantes
+
+- NOVA OS est une distribution Arch Linux personnalisée, pas un noyau développé de zéro.
+- Cette version est une **Alpha Live** destinée aux essais.
+- Wine ne fait pas fonctionner tous les fichiers `.exe`. Les pilotes Windows ne sont pas compatibles.
+- Cette image ne contient pas encore un installateur graphique dédié à NOVA OS. Ne l'installe pas sur ton disque principal sans sauvegarder tes données et vérifier le matériel.
+- Teste d'abord l'ISO dans une machine virtuelle ou depuis une clé USB en mode Live.
