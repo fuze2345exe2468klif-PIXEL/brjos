@@ -2,14 +2,6 @@ name: Build BRJ OS ISO
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "packages.x86_64"
-      - "overlay/**"
-      - ".github/workflows/build-iso.yml"
-      - "README.md"
 
 permissions:
   contents: read
