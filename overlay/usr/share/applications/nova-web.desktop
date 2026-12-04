@@ -2,7 +2,7 @@
 Name=NOVA Web
 GenericName=Navigateur Internet
 Comment=Navigateur web de NOVA OS
-Exec=nova-web %U
+Exec=/usr/bin/bash /usr/local/bin/nova-web %U
 Icon=firefox
 Terminal=false
 Type=Application
