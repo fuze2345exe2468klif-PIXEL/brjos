@@ -1,5 +1,10 @@
 [Default Applications]
-x-scheme-handler/http=brj-web.desktop
-x-scheme-handler/https=brj-web.desktop
-text/html=brj-web.desktop
-application/xhtml+xml=brj-web.desktop
+x-scheme-handler/http=nova-web.desktop
+x-scheme-handler/https=nova-web.desktop
+text/html=nova-web.desktop
+application/xhtml+xml=nova-web.desktop
+application/pdf=org.kde.okular.desktop
+image/png=org.kde.gwenview.desktop
+image/jpeg=org.kde.gwenview.desktop
+video/mp4=vlc.desktop
+text/plain=org.kde.kate.desktop
